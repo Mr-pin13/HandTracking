@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuminaTrack - TikTok Hand Filter</title>
+  
+  <!-- Font Awesome Icons for Cyberpunk GUI -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" />
+  
+  <!-- Custom UI Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- LEFT PANEL: CONTROL STATION -->
+    <aside id="control-panel" class="glass-panel">
+      <div class="brand-section">
+        <h1 class="brand-title"><i class="fas fa-hand-sparkles"></i> LuminaTrack</h1>
+        <div class="brand-subtitle">TikTok Hand Portal</div>
+      </div>
+      
+      <div class="panel-content">
+        <!-- Section: Input Source -->
+        <div class="control-group">
+          <label class="control-label" for="camera-select">
+            <span><i class="fas fa-camera"></i> Video Source</span>
+          </label>
+          <div class="select-wrapper">
+            <select id="camera-select" class="custom-select">
+              <option value="">Querying cameras...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="switch-container">
+          <span class="switch-label"><i class="fas fa-arrows-alt-h"></i> Mirror Camera</span>
+          <label class="switch-toggle">
+            <input type="checkbox" id="mirror-toggle" checked>
+            <span class="slider-round"></span>
+          </label>
+        </div>
+
+        <!-- Section: FX Selector -->
+        <div class="control-group">
+          <label class="control-label" for="effect-select">
+            <span><i class="fas fa-magic"></i> Portal Effect</span>
+          </label>
+          <div class="select-wrapper">
+            <select id="effect-select" class="custom-select">
+              <option value="glow" selected>Lumina Glow (Neon Fill)</option>
+              <option value="rainbow-zoom">Rainbow Zoom (Psychedelic)</option>
+              <option value="cyber-invert">Cyber Invert (Negative)</option>
+              <option value="time-portal">Time Portal (Time Warp Delay)</option>
+              <option value="rgb-shift">RGB Shift (Split Fringes)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Section: Outline Adjusters -->
+        <div class="control-group">
+          <label class="control-label" for="line-thickness">
+            <span><i class="fas fa-border-style"></i> Border Weight</span>
+            <span class="value-badge" id="line-thickness-val">6px</span>
+          </label>
+          <input type="range" id="line-thickness" class="custom-slider" min="2" max="18" value="6">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="glow-intensity">
+            <span><i class="fas fa-sun"></i> Glow Intensity</span>
+            <span class="value-badge" id="glow-intensity-val">20</span>
+          </label>
+          <input type="range" id="glow-intensity" class="custom-slider" min="0" max="50" value="20">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="fill-opacity">
+            <span><i class="fas fa-sliders-h"></i> Portal Opacity</span>
+            <span class="value-badge" id="fill-opacity-val">40%</span>
+          </label>
+          <input type="range" id="fill-opacity" class="custom-slider" min="0" max="1" step="0.05" value="0.4">
+        </div>
+
+        <!-- Section: Custom Color Palette -->
+        <div class="control-group">
+          <label class="control-label">
+            <span><i class="fas fa-palette"></i> Neon Palette</span>
+          </label>
+          <div class="color-picker-row">
+            <div class="color-input-wrapper">
+              <input type="color" id="color-primary" value="#00f2fe">
+              <span class="color-picker-label">Primary</span>
+            </div>
+            <div class="color-input-wrapper">
+              <input type="color" id="color-secondary" value="#ff007f">
+              <span class="color-picker-label">Secondary</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Advanced Camera Tracking -->
+        <div class="panel-header" style="margin-top: 10px; margin-bottom: 10px; padding-bottom: 8px;">
+          <h2 style="font-size: 0.95rem;"><i class="fas fa-crosshairs"></i> Advanced Tracking</h2>
+        </div>
+
+        <div class="switch-container">
+          <span class="switch-label"><i class="fas fa-video-slash"></i> Hand Cam-Lock</span>
+          <label class="switch-toggle">
+            <input type="checkbox" id="cam-lock-toggle">
+            <span class="slider-round"></span>
+          </label>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="overlay-3d-select">
+            <span><i class="fas fa-cube"></i> 3D Hologram Overlay</span>
+          </label>
+          <div class="select-wrapper">
+            <select id="overlay-3d-select" class="custom-select">
+              <option value="none">None (2D Only)</option>
+              <option value="cube" selected>3D Glowing Cube</option>
+              <option value="pyramid">3D Wireframe Pyramid</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="physics-stiffness">
+            <span><i class="fas fa-compress-arrows-alt"></i> Lock Snappiness</span>
+            <span class="value-badge" id="physics-stiffness-val">0.3</span>
+          </label>
+          <input type="range" id="physics-stiffness" class="custom-slider" min="0.05" max="0.5" step="0.01" value="0.3">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="physics-damping">
+            <span><i class="fas fa-wave-square"></i> Lock Bounce</span>
+            <span class="value-badge" id="physics-damping-val">0.25</span>
+          </label>
+          <input type="range" id="physics-damping" class="custom-slider" min="0.05" max="0.95" step="0.01" value="0.25">
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="motion-blur">
+            <span><i class="fas fa-wind"></i> Motion Blur</span>
+            <span class="value-badge" id="motion-blur-val">3</span>
+          </label>
+          <input type="range" id="motion-blur" class="custom-slider" min="0" max="10" step="1" value="3">
+        </div>
+
+        <!-- Section: Advanced Toggles -->
+        <div class="panel-header" style="margin-top: 10px; margin-bottom: 10px; padding-bottom: 8px;">
+          <h2 style="font-size: 0.95rem;"><i class="fas fa-cog"></i> Extra Features</h2>
+        </div>
+
+        <div class="switch-container">
+          <span class="switch-label"><i class="fas fa-fire"></i> Sparkle Particles</span>
+          <label class="switch-toggle">
+            <input type="checkbox" id="particle-toggle" checked>
+            <span class="slider-round"></span>
+          </label>
+        </div>
+
+        <div class="switch-container">
+          <span class="switch-label"><i class="fas fa-volume-up"></i> Mic Audio Sync</span>
+          <label class="switch-toggle">
+            <input type="checkbox" id="audio-toggle">
+            <span class="slider-round"></span>
+          </label>
+        </div>
+
+        <div class="switch-container">
+          <span class="switch-label"><i class="fas fa-hourglass-start"></i> Capture Timer (3s)</span>
+          <label class="switch-toggle">
+            <input type="checkbox" id="countdown-toggle" checked>
+            <span class="slider-round"></span>
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER PANEL: LIVE WORKSPACE -->
+    <main id="workspace">
+      
+      <!-- Video Render Box -->
+      <div class="canvas-container">
+        <!-- Status Floating Badges -->
+        <div class="status-overlay">
+          <div id="tracking-badge" class="badge badge-status">
+            <div class="dot"></div>
+            <span>Searching Hands</span>
+          </div>
+          <div id="recording-badge" class="badge badge-rec">
+            <div class="rec-dot"></div>
+            <span>REC</span>
+          </div>
+        </div>
+
+        <!-- Canvas Prompt Overlay -->
+        <div id="canvas-prompt" class="canvas-prompt">
+          <i class="fas fa-hand-sparkles prompt-icon"></i>
+          <h3>Create the Hourglass Portal</h3>
+          <p>Bring both hands in front of the camera and touch your thumb tips and index finger tips together to open the filter.</p>
+        </div>
+
+        <!-- Timer Countdown Output -->
+        <div id="countdown-overlay" class="countdown-overlay">3</div>
+
+        <!-- Main Display Canvas -->
+        <canvas id="output-canvas"></canvas>
+      </div>
+
+      <!-- Action Control Buttons -->
+      <div class="workspace-controls">
+        <button id="capture-photo" class="btn btn-primary">
+          <i class="fas fa-camera"></i> Capture Photo
+        </button>
+        <button id="record-video" class="btn btn-danger">
+          <i class="fas fa-video"></i> Record Video
+        </button>
+      </div>
+    </main>
+
+    <!-- RIGHT PANEL: CAPTURED GALLERY -->
+    <aside id="media-panel" class="glass-panel">
+      <div class="panel-header">
+        <h2><i class="fas fa-photo-video"></i> Creations Library</h2>
+      </div>
+      
+      <div class="panel-content">
+        <div id="gallery-grid" class="gallery-grid">
+          <div class="empty-gallery">
+            <i class="fas fa-film"></i>
+            <p>No photos or videos saved yet. Take a capture to build your library!</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Toast Notification Overlay Wrapper -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- MediaPipe Hands CDN Dependecy -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+  <!-- Application Initialization -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
